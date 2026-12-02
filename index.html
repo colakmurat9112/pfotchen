@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFF9F4">
+  <meta name="description" content="Pfötchen – tägliche Ausgaben, Belege & Budget. 100 % privat und offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pfötchen">
+  <title>Pfötchen · Ausgaben & Belege</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <header class="top">
+      <div class="month-nav">
+        <button class="ib" id="mPrev" aria-label="Vorheriger Monat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <b id="mLabel"></b>
+        <button class="ib" id="mNext" aria-label="Nächster Monat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="free"><small id="freeLbl"></small><b id="freeVal"></b></div>
+      <div class="top-r">
+        <button class="ib solid" id="btnSearch" aria-label="Suche">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="lang-btn" id="btnLang">DE</button>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="wheel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="3.8" r="1.8"/><circle cx="20.2" cy="12" r="1.8"/><circle cx="12" cy="20.2" r="1.8"/><circle cx="3.8" cy="12" r="1.8"/></svg>
+        <span data-i18n="tab_wheel"></span>
+      </button>
+      <button data-tab="receipts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <span data-i18n="tab_receipts"></span>
+      </button>
+      <button data-tab="budget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>
+        <span data-i18n="tab_budget"></span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheetHost"></div>
+  <div id="viewerHost"></div>
+  <div id="modalHost"></div>
+  <div id="fx" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileGal" accept="image/*" hidden>
+  <input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+  <noscript><p style="padding:24px">Bitte JavaScript aktivieren.</p></noscript>
+  <script src="icons.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
